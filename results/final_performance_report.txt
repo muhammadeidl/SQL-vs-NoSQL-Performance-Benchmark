@@ -1,0 +1,40 @@
+===========================================================
+      DATABASE PERFORMANCE ANALYSIS REPORT (SQL vs NoSQL)  
+      Report Generated: 2026-05-14 14:22:10
+===========================================================
+
+[1] SYSTEM RESOURCE USAGE (During Analysis):
+
+     - CPU Usage: 1.2%
+     - RAM Usage: 39.5% (6431MB / 16276MB)
+
+[2] PERFORMANCE DATA TABLE:
+
+    Operation Type                  MySQL Performance     MongoDB Performance
+    ------------------------------------------------------------------------------------------
+    INSERT 10,000 (Time)             0.6277s                     0.1477s
+    INSERT 10,000 (Rec/s)            15930.65                   67699.17
+
+    INSERT 100,000 (Time)           5.8922s                     1.2897s
+    INSERT 100,000 (Rec/s)          16971.68                   77535.9
+
+    INSERT 1,000,000 (Time)        42.3946s                   13.7212s
+    INSERT 1,000,000 (Rec/s)        23587.9                    72879.77
+    ------------------------------------------------------------------------------------------
+    SELECT single_record             0.013605s                  0.033886s
+    SELECT range_query               3.0539s                     5.609s
+    SELECT filter_country             2.3089s                     1.7888s
+
+    UPDATE                                0.5826s                     1.0071s
+
+    DELETE                                 2.0269s                     1.2425s
+
+    COMPLEX QUERY                 3.4882s                     0.9246s
+
+[3] CONCLUSION & ANALYSIS:
+
+   - Bulk Insertion (1M): MongoDB performed better. Speed ratio: 3.09x.
+   - Complex Aggregation: MongoDB was significantly more efficient in
+     processing group operations.
+   - SELECT Operations: MySQL showed high stability in single record indexing,
+     while MongoDB excelled in large country-based filtering.

@@ -1,0 +1,32 @@
+{
+  "insert": {
+    "10000": {
+      "time_sec": 0.1477,
+      "throughput_rps": 67699.17
+    },
+    "100000": {
+      "time_sec": 1.2897,
+      "throughput_rps": 77535.9
+    },
+    "1000000": {
+      "time_sec": 13.7212,
+      "throughput_rps": 72879.77
+    }
+  },
+  "select": {
+    "single_record": 0.033886,
+    "range_query": 5.609,
+    "filter_country": 1.7888
+  },
+  "update": {
+    "time_sec": 1.0071,
+    "rows_affected": 4604
+  },
+  "delete": {
+    "time_sec": 1.2425,
+    "rows_deleted": 21252
+  },
+  "complex": {
+    "time_sec": 0.9246
+  }
+}
